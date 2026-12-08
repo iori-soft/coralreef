@@ -11,8 +11,8 @@
   <main>
     <header>
       <h1>Coral Reef</h1>
-      <p class="sub">iPhone 用の音楽プレーヤー / Music player for iPhone</p>
-      <nav><a href="#ja">日本語</a> · <a href="#en">English</a> · <a href="privacy.html">プライバシーポリシー / Privacy Policy</a></nav>
+      <p class="sub" data-ja="iPhone 用の音楽プレーヤー" data-en="Music player for iPhone">iPhone 用の音楽プレーヤー</p>
+      <nav><a href="privacy.html" data-ja="プライバシーポリシー" data-en="Privacy Policy" class="page-link">プライバシーポリシー</a><span class="lang"><button type="button" data-set="en">EN</button><button type="button" data-set="ja">日本語</button></span></nav>
     </header>
 
     <section id="ja" lang="ja">
@@ -51,7 +51,34 @@
       </dl>
     </section>
 
-    <footer>© 2026 iori-soft</footer>
+    <footer>
+      <div>© 2026 IORI SOFT</div>
+      <div class="footer-links">
+        <a href="index.html" class="page-link" data-ja="サポート" data-en="Support">サポート</a>
+        <a href="privacy.html" class="page-link" data-ja="プライバシーポリシー" data-en="Privacy Policy">プライバシーポリシー</a>
+        <a href="https://github.com/iori-soft/coralreef" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://iori-soft.github.io/" target="_blank" rel="noopener">IORI SOFT</a>
+      </div>
+    </footer>
   </main>
+  <script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+    var auto = (navigator.languages && navigator.languages[0] || navigator.language || 'en').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en';
+    function apply(l) {
+      document.documentElement.lang = l;
+      document.getElementById('ja').hidden = l !== 'ja';
+      document.getElementById('en').hidden = l !== 'en';
+      document.querySelectorAll('[data-ja]').forEach(function (el) { el.textContent = el.getAttribute('data-' + l); });
+      document.querySelectorAll('.page-link').forEach(function (a) { a.href = a.getAttribute('href').split('?')[0] + '?lang=' + l; });
+      document.querySelectorAll('[data-set]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-set') === l); });
+    }
+    document.querySelectorAll('[data-set]').forEach(function (b) {
+      b.addEventListener('click', function () { var l = b.getAttribute('data-set'); try { localStorage.setItem('lang', l); } catch (e) {} apply(l); });
+    });
+    apply(q === 'ja' || q === 'en' ? q : (saved || auto));
+  })();
+  </script>
 </body>
 </html>

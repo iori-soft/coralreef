@@ -16,4 +16,12 @@ h3 { font-size: 1.1rem; margin-top: 24px; }
 dt { font-weight: 600; margin-top: 12px; }
 dd { margin: 4px 0 0 0; }
 .date { color: var(--muted); font-size: .9rem; }
-footer { color: var(--muted); font-size: .85rem; margin-top: 40px; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; color: var(--muted); font-size: .85rem; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+.footer-links a { color: var(--text); text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
+nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.lang button { font: inherit; font-size: .85rem; padding: 4px 12px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.lang button.on { background: var(--accent); color: #fff; }
+[hidden] { display: none !important; }
